@@ -1,0 +1,46 @@
+# PostgreSQL setup configuration example for auth-app.
+#
+# Copy this file to `config.yaml` before running `setup.py`:
+#   Windows (PowerShell): Copy-Item postgres_setup/config.example.yaml postgres_setup/config.yaml
+#   Linux / macOS:        cp postgres_setup/config.example.yaml postgres_setup/config.yaml
+#
+# SECURITY NOTICE:
+# Do NOT store database usernames or passwords in this YAML file.
+# Provide credentials at runtime using environment variables:
+#   - DB_USER:     PostgreSQL role name used to run setup
+#   - DB_PASSWORD: Password for DB_USER
+
+database:
+  # Hostname or IP address of the running PostgreSQL server.
+  host: localhost
+
+  # TCP port PostgreSQL is listening on (1-65535).
+  port: 5432
+
+  # Target application database to create (if missing) and prepare.
+  name: auth_app_setup_test
+
+  # Existing database used to connect when checking or creating `database.name`.
+  # On most PostgreSQL servers this is "postgres", though it can be any
+  # existing database your DB_USER is allowed to connect to.
+  maintenance_database: postgres
+
+  # Libpq SSL mode: disable, allow, prefer, require, verify-ca, verify-full.
+  # Use "require" or "verify-full" for remote or production servers.
+  sslmode: prefer
+
+  # Connection timeout in seconds (1-300).
+  connect_timeout: 10
+
+schema:
+  # Target PostgreSQL schema for application tables.
+  target_schema: public
+
+  # Whether to apply the migration that creates the `users` table if missing.
+  # When false, `001_initial_schema.sql` is skipped, but verification STILL
+  # requires an existing, schema-compatible `users` table.
+  # Note: The `session` table is managed by `connect-pg-simple` in Node.js.
+  create_users_table: true
+
+  # Table used to track applied versioned SQL migration files.
+  migrations_table: schema_migrations

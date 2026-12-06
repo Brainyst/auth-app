@@ -4,3 +4,10 @@
 !.env.example
 node_modules/
 cookies.txt
+
+# Python virtual environments
+.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
